@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NASA Mission Explorer</title>
+    <!-- Add SEO Meta Tags -->
+    <meta name="description" content="Explore NASA's Astronomy Picture of the Day (APOD) with this dynamic Space Explorer. View daily stunning astronomy images and facts.">
+    <meta name="theme-color" content="#050510">
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="star-container"></div>
+    <div class="glass-container">
+        <header>
+            <h1>🌌 NASA Mission Explorer</h1>
+            <p class="subtitle">Discover the cosmos, one day at a time.</p>
+        </header>
+
+        <main>
+            <section class="controls" aria-label="Controls">
+                <div class="input-group">
+                    <label for="date-picker">Select Date:</label>
+                    <input type="date" id="date-picker" max="" />
+                </div>
+                
+                <div class="input-group toggle-group">
+                    <label class="switch" aria-label="Toggle HD Image Quality">
+                        <input type="checkbox" id="hd-toggle">
+                        <span class="slider round"></span>
+                    </label>
+                    <span class="toggle-label">HD Image Quality</span>
+                </div>
+
+                <button id="search-btn" class="primary-btn">Explore Date</button>
+            </section>
+
+            <section id="result-container" class="hidden" aria-live="polite">
+                <div class="loader hidden" id="loader"></div>
+                <div id="content" class="fade-in">
+                    <h2 id="apod-title">Title</h2>
+                    <p id="apod-date" class="date-text">Date</p>
+                    <div class="media-container" id="media-container">
+                        <!-- Image or iframe injected here -->
+                    </div>
+                    <div class="explanation-box">
+                        <p id="apod-explanation">Explanation...</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Image Modal for Full-Screen View -->
+    <div id="image-modal" class="modal hidden" aria-modal="true" role="dialog">
+        <span class="close-btn" aria-label="Close modal">&times;</span>
+        <img class="modal-content" id="full-image" alt="Full screen NASA Astronomy Image">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
